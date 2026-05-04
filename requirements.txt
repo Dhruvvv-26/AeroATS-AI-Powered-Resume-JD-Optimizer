@@ -1,0 +1,33 @@
+# =============================================================================
+# AeroATS — Intelligent ATS Optimization Tool
+# Requirements File
+# =============================================================================
+# Install with: pip install -r requirements.txt
+# For Docker usage, this file is referenced in the Dockerfile COPY + RUN step.
+# =============================================================================
+
+# --- Web Framework ---
+fastapi==0.111.0               # High-performance async web framework
+uvicorn[standard]==0.29.0      # ASGI server with WebSocket support
+python-multipart==0.0.9        # Required for FastAPI file upload / form parsing
+
+# --- PDF Parsing ---
+PyMuPDF==1.24.3                # fitz — fast, accurate PDF text extraction
+
+# --- NLP & Text Processing ---
+spacy==3.7.4                   # Industrial-strength NLP pipeline
+# After install, download the model with: python -m spacy download en_core_web_sm
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+
+# --- Semantic Embeddings ---
+sentence-transformers==3.0.1   # all-MiniLM-L6-v2 for cosine similarity
+torch==2.3.0                   # PyTorch backend for sentence-transformers (CPU-only build ok)
+transformers==4.41.2           # HuggingFace transformers (pulled by sentence-transformers)
+
+# --- Data Validation ---
+pydantic==2.7.1                # Data validation and serialization (FastAPI v2 compat)
+
+# --- Utilities ---
+numpy==1.26.4                  # Numerical operations (cosine similarity, embeddings)
+python-dotenv==1.0.1           # Load environment variables from .env files
+loguru==0.7.2                  # Structured, beautiful logging

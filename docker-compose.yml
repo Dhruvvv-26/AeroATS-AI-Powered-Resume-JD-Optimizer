@@ -1,0 +1,42 @@
+# =============================================================================
+# AeroATS — docker-compose.yml
+# Local development stack.
+# Usage: docker-compose up --build
+# =============================================================================
+
+version: "3.9"
+
+services:
+  aeroats-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: aeroats_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - KEYWORD_WEIGHT=0.40
+      - SEMANTIC_WEIGHT=0.60
+      - MIN_JD_WORD_COUNT=30
+      - MAX_PDF_SIZE_MB=10
+      - ALLOWED_ORIGINS=http://localhost:3000
+    volumes:
+      # Hot-reload source code during development (not for production).
+      - ./main.py:/app/main.py:ro
+      - ./models.py:/app/models.py:ro
+      - ./utils:/app/utils:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 2G   # sentence-transformers + spaCy require ~1.2GB peak
+          cpus: "2.0"

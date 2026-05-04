@@ -1,0 +1,336 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --aero-bg:var(--color-background-primary);
+  --aero-surface:var(--color-background-secondary);
+  --aero-border:var(--color-border-tertiary);
+  --aero-text:var(--color-text-primary);
+  --aero-muted:var(--color-text-secondary);
+  --aero-accent:#185FA5;
+  --aero-accent-light:#E6F1FB;
+  --aero-success:#3B6D11;
+  --aero-success-light:#EAF3DE;
+  --aero-warn:#854F0B;
+  --aero-warn-light:#FAEEDA;
+  --aero-danger:#A32D2D;
+  --aero-danger-light:#FCEBEB;
+}
+body{font-family:'DM Sans',sans-serif;background:transparent;color:var(--aero-text);padding:1.5rem 0}
+
+.header{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.logo{width:36px;height:36px;background:var(--aero-accent);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo svg{width:20px;height:20px}
+.brand{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--aero-text);letter-spacing:-0.5px}
+.tagline{font-size:12px;color:var(--aero-muted);margin-top:1px}
+
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:2rem}
+.stage{background:var(--aero-surface);border:0.5px solid var(--aero-border);border-radius:8px;padding:12px;text-align:center;position:relative}
+.stage-icon{font-size:16px;margin-bottom:4px}
+.stage-label{font-size:11px;color:var(--aero-muted);font-weight:500;letter-spacing:0.3px}
+.stage-name{font-size:12px;font-weight:500;color:var(--aero-text);margin-top:2px}
+.stage-connector{position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:10px;height:10px;z-index:1;color:var(--aero-muted);font-size:10px;display:flex;align-items:center;justify-content:center}
+.stage:last-child .stage-connector{display:none}
+
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:var(--aero-bg);border:0.5px solid var(--aero-border);border-radius:12px;padding:1.25rem}
+
+.score-ring-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 1rem}
+.score-ring{position:relative;width:160px;height:160px;margin-bottom:1rem}
+.score-ring svg{width:160px;height:160px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--aero-surface);stroke-width:12}
+.ring-fill{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dasharray 1s ease}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-score{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;line-height:1;color:var(--aero-text)}
+.ring-label{font-size:11px;color:var(--aero-muted);margin-top:2px}
+.grade-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:22px;font-weight:700;padding:6px 18px;border-radius:8px;margin-bottom:8px}
+.grade-A{background:var(--aero-success-light);color:var(--aero-success)}
+.grade-B{background:#E6F1FB;color:#185FA5}
+.grade-C{background:var(--aero-warn-light);color:var(--aero-warn)}
+.grade-D{background:#FAEEDA;color:#854F0B}
+.grade-F{background:var(--aero-danger-light);color:var(--aero-danger)}
+.score-interp{font-size:12px;color:var(--aero-muted);text-align:center;max-width:160px}
+
+.breakdown-title{font-size:13px;font-weight:500;color:var(--aero-text);margin-bottom:1rem}
+.breakdown-row{margin-bottom:14px}
+.breakdown-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.breakdown-name{font-size:12px;color:var(--aero-muted)}
+.breakdown-val{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--aero-text)}
+.bar-track{height:6px;background:var(--aero-surface);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.2s ease}
+.bar-blue{background:#378ADD}
+.bar-teal{background:#1D9E75}
+.weight-tag{font-size:10px;color:var(--aero-muted);margin-top:3px;text-align:right}
+
+.formula-box{background:var(--aero-surface);border-radius:8px;padding:10px 12px;margin-top:12px;font-family:'Space Mono',monospace;font-size:11px;color:var(--aero-muted);line-height:1.6}
+.formula-accent{color:var(--aero-accent)}
+
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.skill-section-title{font-size:12px;font-weight:500;color:var(--aero-muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px}
+.skill-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:4px 9px;border-radius:20px;font-weight:500;white-space:nowrap}
+.tag-matched{background:var(--aero-success-light);color:var(--aero-success)}
+.tag-critical{background:var(--aero-danger-light);color:var(--aero-danger)}
+.tag-important{background:var(--aero-warn-light);color:var(--aero-warn)}
+.tag-nice{background:var(--aero-surface);color:var(--aero-muted);border:0.5px solid var(--aero-border)}
+
+.feedback-card{background:var(--aero-bg);border:0.5px solid var(--aero-border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.feedback-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.feedback-title{font-size:14px;font-weight:500;color:var(--aero-text)}
+.section-badge{font-size:10px;padding:3px 8px;border-radius:4px;background:#E6F1FB;color:#185FA5;font-weight:500}
+.feedback-skill{font-size:11px;color:var(--aero-muted);margin-bottom:6px;font-family:'Space Mono',monospace}
+.feedback-text{font-size:13px;color:var(--aero-muted);line-height:1.6}
+.feedback-cta{margin-top:10px}
+.feedback-cta button{font-size:12px;padding:5px 12px;border-radius:6px;border:0.5px solid var(--aero-border);background:transparent;color:var(--aero-accent);cursor:pointer}
+.feedback-cta button:hover{background:var(--aero-accent-light)}
+
+.meta-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1rem}
+.meta-card{background:var(--aero-surface);border-radius:8px;padding:10px 12px;text-align:center}
+.meta-val{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--aero-text)}
+.meta-lbl{font-size:10px;color:var(--aero-muted);margin-top:2px;letter-spacing:0.3px}
+
+.section-sep{border:none;border-top:0.5px solid var(--aero-border);margin:1.25rem 0}
+
+.pipeline-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--aero-muted)}
+.leg-dot{width:8px;height:8px;border-radius:50%}
+
+.arch-box{background:var(--aero-surface);border:0.5px solid var(--aero-border);border-radius:8px;padding:14px;margin-bottom:1rem}
+.arch-label{font-size:10px;font-weight:500;color:var(--aero-muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px}
+.arch-steps{display:flex;align-items:center;gap:0;overflow-x:auto}
+.arch-step{flex:1;min-width:0;text-align:center;padding:8px 4px;position:relative}
+.arch-step-icon{width:28px;height:28px;border-radius:6px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.arch-step-name{font-size:10px;font-weight:500;color:var(--aero-text);line-height:1.2}
+.arch-step-tool{font-size:9px;color:var(--aero-muted);margin-top:1px;font-family:'Space Mono',monospace}
+.arch-arrow{flex:0 0 16px;text-align:center;color:var(--aero-muted);font-size:12px;padding-top:4px}
+</style>
+
+<h2 class="sr-only">AeroATS — ATS Analysis Dashboard showing score breakdown, skill gaps, and improvement feedback</h2>
+
+<div class="header">
+  <div class="logo">
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 2L18 7V13L10 18L2 13V7L10 2Z" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M10 6L14 8.5V13.5L10 16L6 13.5V8.5L10 6Z" fill="white" opacity="0.7"/>
+      <circle cx="10" cy="11" r="2" fill="white"/>
+    </svg>
+  </div>
+  <div>
+    <div class="brand">AeroATS</div>
+    <div class="tagline">Intelligent Resume × JD Analysis Engine</div>
+  </div>
+</div>
+
+<div class="arch-box">
+  <div class="arch-label">8-Stage NLP Pipeline</div>
+  <div class="arch-steps" id="pipelineSteps">
+    <div class="arch-step"><div class="arch-step-icon" style="background:#E6F1FB">📄</div><div class="arch-step-name">PDF Extract</div><div class="arch-step-tool">PyMuPDF</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#EAF3DE">🔍</div><div class="arch-step-name">JD Validate</div><div class="arch-step-tool">FastAPI</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#FAEEDA">⚗️</div><div class="arch-step-name">Preprocess</div><div class="arch-step-tool">spaCy</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#EAF3DE">🔑</div><div class="arch-step-name">Keywords</div><div class="arch-step-tool">Taxonomy</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#E6F1FB">🧠</div><div class="arch-step-name">Semantic</div><div class="arch-step-tool">MiniLM-L6</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#FAEEDA">⚖️</div><div class="arch-step-name">Score</div><div class="arch-step-tool">40/60 Weight</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#EEEDFE">🏷️</div><div class="arch-step-name">Gap Analysis</div><div class="arch-step-tool">Classifier</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-step"><div class="arch-step-icon" style="background:#FCEBEB">✨</div><div class="arch-step-name">AI Feedback</div><div class="arch-step-tool">claude-opus-4-6</div></div>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div class="card score-ring-wrap">
+    <div class="score-ring">
+      <svg viewBox="0 0 160 160">
+        <circle class="ring-bg" cx="80" cy="80" r="64"/>
+        <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="64"
+          stroke="#378ADD"
+          stroke-dasharray="0 402"
+          stroke-dashoffset="0"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-score" id="scoreNum">0</div>
+        <div class="ring-label">/ 100</div>
+      </div>
+    </div>
+    <div class="grade-badge grade-B" id="gradeBadge">B</div>
+    <div class="score-interp" id="scoreInterp">Good match — a few targeted additions recommended</div>
+  </div>
+
+  <div class="card">
+    <div class="breakdown-title">Score breakdown</div>
+    <div class="breakdown-row">
+      <div class="breakdown-meta">
+        <span class="breakdown-name">Keyword overlap</span>
+        <span class="breakdown-val" id="kwVal">62.5</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-teal" id="kwBar" style="width:0%"></div></div>
+      <div class="weight-tag">40% weight → <span id="kwContrib">25.0</span> pts</div>
+    </div>
+    <div class="breakdown-row">
+      <div class="breakdown-meta">
+        <span class="breakdown-name">Semantic similarity</span>
+        <span class="breakdown-val" id="semVal">81.2</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-blue" id="semBar" style="width:0%"></div></div>
+      <div class="weight-tag">60% weight → <span id="semContrib">48.7</span> pts</div>
+    </div>
+    <div class="formula-box">
+      Score = <span class="formula-accent">0.40</span> × kw + <span class="formula-accent">0.60</span> × sem<br>
+      = <span class="formula-accent" id="formulaResult">0.40×62.5 + 0.60×81.2 = 73.7</span>
+    </div>
+    <hr class="section-sep">
+    <div class="breakdown-title">Weights simulator</div>
+    <div class="breakdown-row">
+      <div class="breakdown-meta"><span class="breakdown-name">Keyword weight</span><span class="breakdown-val" id="kwWLabel">40%</span></div>
+      <input type="range" min="10" max="90" value="40" id="kwWeight" style="width:100%">
+    </div>
+  </div>
+</div>
+
+<div class="skills-grid">
+  <div class="card">
+    <div class="skill-section-title">✓ Matched skills</div>
+    <div class="skill-tags" id="matchedTags"></div>
+  </div>
+  <div class="card">
+    <div class="skill-section-title">✗ Missing skills</div>
+    <div class="skill-tags" id="missingTags"></div>
+    <div style="margin-top:10px">
+      <div class="leg-item"><div class="leg-dot" style="background:#E24B4A"></div>critical</div>
+      <div class="leg-item" style="margin-top:4px"><div class="leg-dot" style="background:#EF9F27"></div>important</div>
+      <div class="leg-item" style="margin-top:4px"><div class="leg-dot" style="background:#888780"></div>nice to have</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1rem">
+  <div class="breakdown-title">AI-powered humanized feedback</div>
+  <div id="feedbackList"></div>
+</div>
+
+<div class="meta-row">
+  <div class="meta-card"><div class="meta-val">387</div><div class="meta-lbl">Resume words</div></div>
+  <div class="meta-card"><div class="meta-val">214</div><div class="meta-lbl">JD words</div></div>
+  <div class="meta-card"><div class="meta-val">all-MiniLM-L6-v2</div><div class="meta-lbl" style="font-size:9px">Embedding model</div></div>
+</div>
+
+<script>
+const DEMO = {
+  score: 73.7,
+  grade: 'B',
+  kwScore: 62.5,
+  semScore: 81.2,
+  matched: ['python','fastapi','docker','kubernetes','aws','postgresql','redis','machine learning','deep learning','rest'],
+  missing: [
+    {skill:'kafka',cat:'hard_skill',imp:'critical'},
+    {skill:'terraform',cat:'hard_skill',imp:'important'},
+    {skill:'mentoring',cat:'soft_skill',imp:'important'},
+    {skill:'leadership',cat:'soft_skill',imp:'important'},
+    {skill:'grafana',cat:'tool',imp:'nice_to_have'},
+    {skill:'ci/cd',cat:'hard_skill',imp:'critical'},
+  ],
+  feedback: [
+    {title:'Surface your CI/CD pipeline work',skill:'ci/cd',section:'Experience',text:'The job description lists CI/CD as a critical requirement and it appears twice in the first third of the posting — a signal the hiring team weighs it heavily. In your most recent Experience entry, add a bullet describing a pipeline you built or maintained. Include the tool (GitHub Actions, GitLab CI, Jenkins), the stages (build, test, deploy), and a measurable outcome such as deployment frequency or rollback time reduced.'},
+    {title:'Demonstrate Kafka or event streaming experience',skill:'kafka',section:'Experience',text:'Event streaming with Kafka appears prominently in the requirements. If you have worked with any message-queue or pub/sub system — even RabbitMQ, AWS SQS, or Pub/Sub — mention it and note conceptual parallels to Kafka. Add a Projects section entry if you have a side project or personal experiment; even a small consumer/producer demo signals genuine interest and technical literacy.'},
+    {title:'Weave mentoring into your leadership narrative',skill:'mentoring',section:'Experience',text:'The role asks for mentoring experience, which is a strong signal this team values knowledge transfer and growth culture. Look at your Experience bullets — did you ever conduct code reviews, pair-program with juniors, or help onboard new team members? Frame one bullet explicitly around the mentoring action and its outcome, e.g. "Mentored 2 junior engineers through weekly code review sessions, reducing their PR cycle time by 35%.'},
+    {title:'Add Terraform to your Infrastructure section',skill:'terraform',section:'Skills',text:'Terraform is listed as a preferred skill. If you have used any IaC tool (CloudFormation, Pulumi, AWS CDK), note it in a Skills sub-section alongside Terraform to signal familiarity with the paradigm. If you have the bandwidth, deploy a small Terraform module for a side project and reference it with a GitHub link — concrete proof outweighs claims.'},
+  ]
+};
+
+function gradeInterp(g){
+  const m={A:'Excellent match — minimal changes needed',B:'Good match — a few targeted additions recommended',C:'Moderate match — significant gaps exist',D:'Poor match — substantial rework advised',F:'Low match — reconsider role alignment'};
+  return m[g]||'';
+}
+
+function impClass(imp){
+  return imp==='critical'?'tag-critical':imp==='important'?'tag-important':'tag-nice';
+}
+
+function renderTags(){
+  const mt=document.getElementById('matchedTags');
+  mt.innerHTML=DEMO.matched.map(s=>`<span class="skill-tag tag-matched">${s}</span>`).join('');
+  const mis=document.getElementById('missingTags');
+  mis.innerHTML=DEMO.missing.map(s=>`<span class="skill-tag ${impClass(s.imp)}">${s.skill}</span>`).join('');
+}
+
+function renderFeedback(){
+  const fl=document.getElementById('feedbackList');
+  fl.innerHTML=DEMO.feedback.map((f,i)=>`
+    <div class="feedback-card" style="margin-bottom:${i<DEMO.feedback.length-1?'12px':'0'}">
+      <div class="feedback-header">
+        <span class="feedback-title">${f.title}</span>
+        <span class="section-badge">${f.section}</span>
+      </div>
+      <div class="feedback-skill">missing: ${f.skill}</div>
+      <div class="feedback-text">${f.text}</div>
+      <div class="feedback-cta"><button onclick="sendPrompt('Give me 3 specific bullet point examples for adding ${f.skill} to my resume ${f.section} section')">Get bullet point examples ↗</button></div>
+    </div>
+  `).join('');
+}
+
+function animateScore(target){
+  const el=document.getElementById('scoreNum');
+  const ring=document.getElementById('ringFill');
+  const circumference=2*Math.PI*64;
+  let current=0;
+  const duration=1200;
+  const start=performance.now();
+  function step(now){
+    const elapsed=Math.min(now-start,duration);
+    const t=elapsed/duration;
+    const ease=1-Math.pow(1-t,3);
+    current=target*ease;
+    el.textContent=Math.round(current);
+    const filled=circumference*(current/100);
+    ring.style.strokeDasharray=`${filled} ${circumference-filled}`;
+    if(t<1)requestAnimationFrame(step);
+    else{el.textContent=Math.round(target);}
+  }
+  requestAnimationFrame(step);
+}
+
+function animateBars(kw,sem){
+  setTimeout(()=>{
+    document.getElementById('kwBar').style.width=kw+'%';
+    document.getElementById('semBar').style.width=sem+'%';
+  },200);
+}
+
+function updateScore(kwW){
+  const semW=1-kwW/100;
+  const score=kwW/100*DEMO.kwScore+semW*DEMO.semScore;
+  const rounded=Math.round(score*10)/10;
+  document.getElementById('kwContrib').textContent=(kwW/100*DEMO.kwScore).toFixed(1);
+  document.getElementById('semContrib').textContent=(semW*DEMO.semScore).toFixed(1);
+  document.getElementById('formulaResult').textContent=`${kwW/100}×${DEMO.kwScore} + ${semW.toFixed(2)}×${DEMO.semScore} = ${rounded}`;
+  document.getElementById('kwWLabel').textContent=kwW+'%';
+  document.getElementById('scoreNum').textContent=Math.round(rounded);
+  const circ=2*Math.PI*64;
+  const ring=document.getElementById('ringFill');
+  ring.style.strokeDasharray=`${circ*(rounded/100)} ${circ*(1-rounded/100)}`;
+}
+
+document.getElementById('kwWeight').addEventListener('input',function(){
+  updateScore(parseInt(this.value));
+});
+
+document.getElementById('gradeBadge').textContent=DEMO.grade;
+document.getElementById('gradeBadge').className='grade-badge grade-'+DEMO.grade;
+document.getElementById('scoreInterp').textContent=gradeInterp(DEMO.grade);
+document.getElementById('kwVal').textContent=DEMO.kwScore;
+document.getElementById('semVal').textContent=DEMO.semScore;
+document.getElementById('kwContrib').textContent=(0.4*DEMO.kwScore).toFixed(1);
+document.getElementById('semContrib').textContent=(0.6*DEMO.semScore).toFixed(1);
+document.getElementById('formulaResult').textContent=`0.40×${DEMO.kwScore} + 0.60×${DEMO.semScore} = ${DEMO.score}`;
+
+renderTags();
+renderFeedback();
+animateScore(DEMO.score);
+animateBars(DEMO.kwScore,DEMO.semScore);
+</script>
